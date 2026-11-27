@@ -3,28 +3,28 @@
  * Calculadora CLI
  *
  * Operações suportadas:
- *   add (+)       Adição
- *   subtract (-)  Subtração
- *   multiply (x)  Multiplicação
- *   divide (/)    Divisão (erro em divisão por zero)
+ *   addition (+)          Adição
+ *   subtraction (-)       Subtração
+ *   multiplication (x, *) Multiplicação
+ *   division (/)          Divisão (erro em divisão por zero)
  *
  * Uso: node src/calculator.js <operação> <número1> <número2>
- * Ex.: node src/calculator.js add 2 3
+ * Ex.: node src/calculator.js addition 2 3
  */
 
-function add(a, b) {
+function addition(a, b) {
   return a + b;
 }
 
-function subtract(a, b) {
+function subtraction(a, b) {
   return a - b;
 }
 
-function multiply(a, b) {
+function multiplication(a, b) {
   return a * b;
 }
 
-function divide(a, b) {
+function division(a, b) {
   if (b === 0) {
     throw new Error('Divisão por zero não é permitida.');
   }
@@ -32,22 +32,22 @@ function divide(a, b) {
 }
 
 const operations = {
-  add, '+': add,
-  subtract, '-': subtract,
-  multiply, x: multiply, '*': multiply,
-  divide, '/': divide,
+  addition, '+': addition,
+  subtraction, '-': subtraction,
+  multiplication, x: multiplication, '*': multiplication,
+  division, '/': division,
 };
 
 function main(args) {
   const [op, rawA, rawB] = args;
 
   if (args.length !== 3) {
-    throw new Error('Uso: node src/calculator.js <add|subtract|multiply|divide> <número1> <número2>');
+    throw new Error('Uso: node src/calculator.js <addition|subtraction|multiplication|division> <número1> <número2>');
   }
 
   const fn = operations[op];
   if (!fn) {
-    throw new Error(`Operação inválida: "${op}". Use add, subtract, multiply ou divide.`);
+    throw new Error(`Operação inválida: "${op}". Use addition, subtraction, multiplication ou division.`);
   }
 
   const a = Number(rawA);
@@ -68,4 +68,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { add, subtract, multiply, divide, main };
+module.exports = { addition, subtraction, multiplication, division, main };
